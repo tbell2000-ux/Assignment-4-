@@ -1,11 +1,11 @@
 
-// Import express
+
 const express = require('express');
 
-// Create application instance
+
 const app = express();
 
-// Middleware to parse JSON
+
 app.use(express.json());
 
 // Books for bookstore API
@@ -40,7 +40,7 @@ app.get('/api/books', (req, res) => {
 });
 
 
-// GET specific book by ID
+
 app.get('/api/books/:id', (req, res) => {
     const id = parseInt(req.params.id);
 
@@ -80,7 +80,7 @@ app.put('/api/books/:id', (req, res) => {
         return res.status(404).json({ message: 'Book not found' });
     }
 
-    // Update properties directly
+    
     book.title = req.body.title;
     book.author = req.body.author;
     book.genre = req.body.genre;
@@ -105,7 +105,7 @@ app.delete('/api/books/:id', (req, res) => {
     res.json(deletedBook[0]);
 });
 
-
+// go to http://localhost:3000/api/books/ if the orginal link doesn't work.
 if (process.env.NODE_ENV !== 'test') {
     app.listen(3000, () => {
         console.log('Server running on http://localhost:3000');
